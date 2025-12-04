@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 25px; }
+        h1 { text-align: center; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; }
+        th { background: #f5f5f5; }
+        .total { text-align: right; margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <h1>Cotización #{{ cotizacion.id }}</h1>
+
+    <p><strong>Cliente:</strong> {{ cotizacion.cliente.name }}</p>
+    <p><strong>Fecha:</strong> {{ cotizacion.fecha }}</p>
+
+    <table>
+        <tr>
+            <th>Servicio</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Subtotal</th>
+        </tr>
+
+        {% for p in items %}
+        <tr>
+            <td>{{ p.servicio.name }}</td>
+            <td>{{ p.cantidad }}</td>
+            <td>${{ p.precio_unitario }}</td>
+            <td>${{ p.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p class="total"><strong>Total:</strong> ${{ cotizacion.total }}</p>
+
+</body>
+</html>

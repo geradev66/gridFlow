@@ -1,0 +1,15 @@
+{% load i18n admin_urls %}
+<div style="display:flex; justify-content:center; margin-top:24px; gap:12px;">
+  {% if show_save %}
+    <button type="submit" class="default" name="_save">{% trans 'Save' %}</button>
+  {% endif %}
+  {% if show_save_and_continue %}
+    <button type="submit" name="_continue">{% trans 'Save and continue editing' %}</button>
+  {% endif %}
+  {% if show_save_and_add_another %}
+    <button type="submit" name="_addanother">{% trans 'Save and add another' %}</button>
+  {% endif %}
+  {% if show_delete_link %}
+    <a class="deletelink" href="{% url opts|admin_urlname:'delete' original.pk|admin_urlquote %}">{% trans 'Delete' %}</a>
+  {% endif %}
+</div>
